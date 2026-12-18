@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=80.9.0", "setuptools_scm==8.3.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robinson-group-python-template"
+description = "A template for python projects build in the robinson group"
+authors = [{ name = "Rouven Reuter" }]
+requires-python = ">=3.10"
+dynamic = ["version"]
+license = { file = "LICENSE" }
+readme = "README.md"
+# Runtime dependencies of your package. Add them with `uv add <package>`.
+dependencies = []
+
+[project.urls]
+homepage = "https://github.com/SmartMonkey-git/robinson-group-python-template"
+repository = "https://github.com/SmartMonkey-git/robinson-group-python-template.git"
+documentation = "https://github.com/SmartMonkey-git/robinson-group-python-template"
+bugtracker = "https://github.com/SmartMonkey-git/robinson-group-python-template/issues"
+
+# Development-only dependencies (not shipped to PyPI). `uv sync` installs them by default.
+# Add more with `uv add --dev <package>`. Feel free to adjust these versions.
+[dependency-groups]
+dev = [
+    "pytest==8.4.0",
+    "ruff==0.12.4",
+]
+
+[tool.setuptools]
+packages.find = { where = ["src"] }
+
+[tool.setuptools_scm]
+version_file = "src/project_name/_version.py"
+# Used when no git metadata is available (e.g. before `git init`).
+fallback_version = "0.0.0"
